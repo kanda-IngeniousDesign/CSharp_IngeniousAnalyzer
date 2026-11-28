@@ -1,0 +1,39 @@
+# nuget.org への公開（Trusted Publishing）
+# GitHub の Actions 画面で「Run workflow」を押すと、main をテストしてから CSharp_IngeniousAnalyzer を公開する。
+# API キーは持たず、実行のたびに nuget.org から短い期限のキーを受け取る（nuget.org の Trusted Publishing のポリシーと対で動く）
+name: Publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    # main 以外のブランチからは公開しない
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test CSharp_IngeniousAnalyzer.Tests/CSharp_IngeniousAnalyzer.Tests.csproj --configuration Release
+
+      - name: Pack
+        run: dotnet pack CSharp_IngeniousAnalyzer.csproj --configuration Release --output out
+
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      # 同じバージョンがすでに公開済みなら失敗する（バージョンの上げ忘れに気づくため、--skip-duplicate は付けない）
+      - name: Push
+        run: dotnet nuget push "out/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
