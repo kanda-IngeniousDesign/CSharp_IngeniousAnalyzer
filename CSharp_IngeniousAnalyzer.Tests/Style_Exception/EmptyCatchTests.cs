@@ -1,12 +1,11 @@
 using CSharp_IngeniousAnalyzer.Style_Exception;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_Exception;
 
-using Verify = CSharpAnalyzerVerifier<EmptyCatch, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<EmptyCatch, EmptyCatchFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<EmptyCatch, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<EmptyCatch, EmptyCatchFix, DefaultVerifier>;
 
 /// <summary>
 /// EXC001（EmptyCatch）の検知・Fix動作を検証するテスト

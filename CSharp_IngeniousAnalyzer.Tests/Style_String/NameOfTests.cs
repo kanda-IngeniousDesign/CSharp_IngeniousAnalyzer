@@ -1,12 +1,11 @@
 using CSharp_IngeniousAnalyzer.Style_String;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_String;
 
-using Verify = CSharpAnalyzerVerifier<NameOf, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<NameOf, NameOfFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<NameOf, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<NameOf, NameOfFix, DefaultVerifier>;
 
 /// <summary>
 /// STR002（NameOf）の検知・Fix動作を検証するテスト

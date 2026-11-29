@@ -1,12 +1,11 @@
 using CSharp_IngeniousAnalyzer.Style_Compare;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_Compare;
 
-using Verify = CSharpAnalyzerVerifier<Inequality, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<Inequality, InequalityFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<Inequality, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<Inequality, InequalityFix, DefaultVerifier>;
 
 /// <summary>
 /// COMP001（Inequality）の検知・Fix動作を検証するテスト
@@ -433,7 +432,7 @@ public class InequalityTests
             }
             """;
 
-        var verifier = new CSharpAnalyzerTest<Inequality, XUnitVerifier>
+        var verifier = new CSharpAnalyzerTest<Inequality, DefaultVerifier>
         {
             TestState = { Sources = { ("Test0.Designer.cs", test) } },
         };

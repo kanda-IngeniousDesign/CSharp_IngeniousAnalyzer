@@ -2,12 +2,11 @@ using CSharp_IngeniousAnalyzer.Style_Async;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_Async;
 
-using Verify = CSharpAnalyzerVerifier<MissingConfigureAwait, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<MissingConfigureAwait, MissingConfigureAwaitFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<MissingConfigureAwait, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<MissingConfigureAwait, MissingConfigureAwaitFix, DefaultVerifier>;
 
 /// <summary>
 /// ASYNC001（MissingConfigureAwait）の検知・Fix動作を検証するテスト
@@ -474,7 +473,7 @@ public class MissingConfigureAwaitTests
     [Fact]
     public async Task TopLevelStatements_DoesNotReportDiagnostic()
     {
-        var test = new CSharpAnalyzerTest<MissingConfigureAwait, XUnitVerifier>
+        var test = new CSharpAnalyzerTest<MissingConfigureAwait, DefaultVerifier>
         {
             TestCode = """
                 using System.Threading.Tasks;
@@ -608,7 +607,7 @@ public class MissingConfigureAwaitTests
             }
             """;
 
-        await new CSharpAnalyzerTest<MissingConfigureAwait, XUnitVerifier>
+        await new CSharpAnalyzerTest<MissingConfigureAwait, DefaultVerifier>
         {
             TestState = { Sources = { ("Test0.Designer.cs", test) } },
         }.RunAsync();

@@ -1,12 +1,11 @@
 using CSharp_IngeniousAnalyzer.Style_Exception;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_Exception;
 
-using Verify = CSharpAnalyzerVerifier<RethrowLosesStackTrace, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<RethrowLosesStackTrace, RethrowLosesStackTraceFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<RethrowLosesStackTrace, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<RethrowLosesStackTrace, RethrowLosesStackTraceFix, DefaultVerifier>;
 
 /// <summary>
 /// EXC002（RethrowLosesStackTrace）の検知・Fix動作を検証するテスト

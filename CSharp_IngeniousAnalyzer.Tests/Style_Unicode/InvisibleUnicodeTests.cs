@@ -4,12 +4,11 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_Unicode;
 
-using Verify = CSharpAnalyzerVerifier<InvisibleUnicode, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<InvisibleUnicode, InvisibleUnicodeFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<InvisibleUnicode, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<InvisibleUnicode, InvisibleUnicodeFix, DefaultVerifier>;
 
 /// <summary>
 /// UNI001（InvisibleUnicode）の検知・Ignore Fix動作を検証するテスト。
@@ -129,7 +128,7 @@ public class InvisibleUnicodeTests
             }
             """;
 
-        await new CSharpAnalyzerTest<InvisibleUnicode, XUnitVerifier>
+        await new CSharpAnalyzerTest<InvisibleUnicode, DefaultVerifier>
         {
             TestCode = test,
             ReferenceAssemblies = ReferenceAssemblies.Net.Net80,
@@ -179,7 +178,7 @@ public class InvisibleUnicodeTests
             }
             """";
 
-        await new CSharpCodeFixTest<InvisibleUnicode, InvisibleUnicodeFix, XUnitVerifier>
+        await new CSharpCodeFixTest<InvisibleUnicode, InvisibleUnicodeFix, DefaultVerifier>
         {
             TestCode = test,
             FixedCode = fixedCode,
@@ -339,7 +338,7 @@ public class InvisibleUnicodeTests
             }
             """;
 
-        await new CSharpCodeFixTest<InvisibleUnicode, InvisibleUnicodeFix, XUnitVerifier>
+        await new CSharpCodeFixTest<InvisibleUnicode, InvisibleUnicodeFix, DefaultVerifier>
         {
             TestCode = test,
             FixedCode = fixedCode,
@@ -832,7 +831,7 @@ public class InvisibleUnicodeTests
     {
         var test = $"class C {{ string s = @\"x{{|#0:{char.ConvertFromUtf32(codePoint)}|}}x\"; }}";
 
-        await new CSharpAnalyzerTest<InvisibleUnicode, XUnitVerifier>
+        await new CSharpAnalyzerTest<InvisibleUnicode, DefaultVerifier>
         {
             TestCode = test,
             CompilerDiagnostics = CompilerDiagnostics.None,
@@ -872,7 +871,7 @@ public class InvisibleUnicodeTests
     {
         var test = $"class C {{ string s = @\"x{char.ConvertFromUtf32(codePoint)}x\"; }}";
 
-        await new CSharpAnalyzerTest<InvisibleUnicode, XUnitVerifier>
+        await new CSharpAnalyzerTest<InvisibleUnicode, DefaultVerifier>
         {
             TestCode = test,
             CompilerDiagnostics = CompilerDiagnostics.None,
@@ -925,7 +924,7 @@ public class InvisibleUnicodeTests
     {
         var test = "class C { string s = @\"a\uD800b\uDC00c\"; }\uD800";
 
-        await new CSharpAnalyzerTest<InvisibleUnicode, XUnitVerifier>
+        await new CSharpAnalyzerTest<InvisibleUnicode, DefaultVerifier>
         {
             TestCode = test,
             CompilerDiagnostics = CompilerDiagnostics.None,
@@ -958,7 +957,7 @@ public class InvisibleUnicodeTests
             }
             """;
 
-        await new CSharpCodeFixTest<InvisibleUnicode, InvisibleUnicodeFix, XUnitVerifier>
+        await new CSharpCodeFixTest<InvisibleUnicode, InvisibleUnicodeFix, DefaultVerifier>
         {
             TestCode = test,
             FixedCode = fixedCode,
@@ -1095,7 +1094,7 @@ public class InvisibleUnicodeTests
             System.Console.WriteLine("a{{Nbsp}}");
             """;
 
-        await new CSharpCodeFixTest<InvisibleUnicode, InvisibleUnicodeFix, XUnitVerifier>
+        await new CSharpCodeFixTest<InvisibleUnicode, InvisibleUnicodeFix, DefaultVerifier>
         {
             TestCode = test,
             FixedCode = fixedCode,
@@ -1188,7 +1187,7 @@ public class InvisibleUnicodeTests
             }
             """;
 
-        await new CSharpAnalyzerTest<InvisibleUnicode, XUnitVerifier>
+        await new CSharpAnalyzerTest<InvisibleUnicode, DefaultVerifier>
         {
             TestState = { Sources = { ("Test0.Designer.cs", test) } },
         }.RunAsync();

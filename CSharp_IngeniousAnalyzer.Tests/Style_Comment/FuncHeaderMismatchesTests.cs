@@ -2,12 +2,11 @@ using CSharp_IngeniousAnalyzer.Style_Comment;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_Comment;
 
-using Verify = CSharpAnalyzerVerifier<FuncHeaderMismatches, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<FuncHeaderMismatches, FuncHeaderMismatchesFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<FuncHeaderMismatches, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<FuncHeaderMismatches, FuncHeaderMismatchesFix, DefaultVerifier>;
 
 /// <summary>
 /// COMM002（FuncHeaderMismatches）の検知・Fix動作を検証するテスト
@@ -178,7 +177,7 @@ public class FuncHeaderMismatchesTests
             }
             """;
 
-        var analyzerTest = new CSharpAnalyzerTest<FuncHeaderMismatches, XUnitVerifier>
+        var analyzerTest = new CSharpAnalyzerTest<FuncHeaderMismatches, DefaultVerifier>
         {
             TestCode = test,
             TestState = { DocumentationMode = DocumentationMode.None },
@@ -204,7 +203,7 @@ public class FuncHeaderMismatchesTests
             }
             """;
 
-        var analyzerTest = new CSharpAnalyzerTest<FuncHeaderMismatches, XUnitVerifier>
+        var analyzerTest = new CSharpAnalyzerTest<FuncHeaderMismatches, DefaultVerifier>
         {
             TestCode = test,
             TestState = { DocumentationMode = DocumentationMode.None },
@@ -230,7 +229,7 @@ public class FuncHeaderMismatchesTests
             }
             """;
 
-        var analyzerTest = new CSharpAnalyzerTest<FuncHeaderMismatches, XUnitVerifier>
+        var analyzerTest = new CSharpAnalyzerTest<FuncHeaderMismatches, DefaultVerifier>
         {
             TestCode = test,
             TestState = { DocumentationMode = DocumentationMode.None },
@@ -259,7 +258,7 @@ public class FuncHeaderMismatchesTests
             }
             """;
 
-        var analyzerTest = new CSharpAnalyzerTest<FuncHeaderMismatches, XUnitVerifier>
+        var analyzerTest = new CSharpAnalyzerTest<FuncHeaderMismatches, DefaultVerifier>
         {
             TestCode = test,
             TestState = { DocumentationMode = DocumentationMode.None },
@@ -290,7 +289,7 @@ public class FuncHeaderMismatchesTests
             }
             """;
 
-        var analyzerTest = new CSharpAnalyzerTest<FuncHeaderMismatches, XUnitVerifier>
+        var analyzerTest = new CSharpAnalyzerTest<FuncHeaderMismatches, DefaultVerifier>
         {
             TestCode = test,
             TestState = { DocumentationMode = DocumentationMode.None },
@@ -432,7 +431,7 @@ public class FuncHeaderMismatchesTests
             }
             """;
 
-        var codeFixTest = new CSharpCodeFixTest<FuncHeaderMismatches, FuncHeaderMismatchesFix, XUnitVerifier>
+        var codeFixTest = new CSharpCodeFixTest<FuncHeaderMismatches, FuncHeaderMismatchesFix, DefaultVerifier>
         {
             TestCode = test,
             FixedCode = fixedSource,
@@ -473,7 +472,7 @@ public class FuncHeaderMismatchesTests
             }
             """;
 
-        var codeFixTest = new CSharpCodeFixTest<FuncHeaderMismatches, FuncHeaderMismatchesFix, XUnitVerifier>
+        var codeFixTest = new CSharpCodeFixTest<FuncHeaderMismatches, FuncHeaderMismatchesFix, DefaultVerifier>
         {
             TestCode = test,
             FixedCode = fixedSource,
@@ -516,7 +515,7 @@ public class FuncHeaderMismatchesTests
             }
             """;
 
-        var codeFixTest = new CSharpCodeFixTest<FuncHeaderMismatches, FuncHeaderMismatchesFix, XUnitVerifier>
+        var codeFixTest = new CSharpCodeFixTest<FuncHeaderMismatches, FuncHeaderMismatchesFix, DefaultVerifier>
         {
             TestCode = test,
             FixedCode = fixedSource,

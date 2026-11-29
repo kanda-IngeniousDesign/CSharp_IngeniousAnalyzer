@@ -1,12 +1,11 @@
 using CSharp_IngeniousAnalyzer.Style_Complexity;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_Complexity;
 
-using Verify = CSharpAnalyzerVerifier<FatMethod, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<FatMethod, FatMethodFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<FatMethod, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<FatMethod, FatMethodFix, DefaultVerifier>;
 
 /// <summary>
 /// CPX002（FatMethod）の検知・Fix動作を検証するテスト
