@@ -1,12 +1,11 @@
 using CSharp_IngeniousAnalyzer.Style_String;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_String;
 
-using Verify = CSharpAnalyzerVerifier<StringEmpty, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<StringEmpty, StringEmptyFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<StringEmpty, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<StringEmpty, StringEmptyFix, DefaultVerifier>;
 
 /// <summary>
 /// STR001（StringEmpty）の検知・Fix動作を検証するテスト

@@ -1,12 +1,11 @@
 using CSharp_IngeniousAnalyzer.Style_Linq;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_Linq;
 
-using Verify = CSharpAnalyzerVerifier<LinqOptimize, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<LinqOptimize, LinqOptimizeFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<LinqOptimize, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<LinqOptimize, LinqOptimizeFix, DefaultVerifier>;
 
 /// <summary>
 /// LINQ001（LinqOptimize）の検知・Fix動作を検証するテスト

@@ -1,12 +1,11 @@
 using CSharp_IngeniousAnalyzer.Style_String;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_String;
 
-using Verify = CSharpAnalyzerVerifier<RedundantToString, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<RedundantToString, RedundantToStringFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<RedundantToString, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<RedundantToString, RedundantToStringFix, DefaultVerifier>;
 
 /// <summary>
 /// STR003（RedundantToString）の検知・Fix動作を検証するテスト

@@ -3,12 +3,11 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_Comment;
 
-using Verify = CSharpAnalyzerVerifier<FuncHeaderNotExists, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<FuncHeaderNotExists, FuncHeaderNotExistsFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<FuncHeaderNotExists, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<FuncHeaderNotExists, FuncHeaderNotExistsFix, DefaultVerifier>;
 
 /// <summary>
 /// COMM001（FuncHeaderNotExists）の検知・Fix動作を検証するテスト
@@ -139,9 +138,9 @@ public class FuncHeaderNotExistsTests
     /// 生テキストとして扱われるよう DocumentationMode.None を設定したテストを組み立てる
     /// （DocCommentScanner の生テキストフォールバック経路を検証するための共通ヘルパー）
     /// </summary>
-    private static CSharpAnalyzerTest<FuncHeaderNotExists, XUnitVerifier> CreateRawFallbackTest(string source, params DiagnosticResult[] expected)
+    private static CSharpAnalyzerTest<FuncHeaderNotExists, DefaultVerifier> CreateRawFallbackTest(string source, params DiagnosticResult[] expected)
     {
-        var test = new CSharpAnalyzerTest<FuncHeaderNotExists, XUnitVerifier> { TestCode = source };
+        var test = new CSharpAnalyzerTest<FuncHeaderNotExists, DefaultVerifier> { TestCode = source };
         test.ExpectedDiagnostics.AddRange(expected);
         test.SolutionTransforms.Add((solution, projectId) =>
         {

@@ -1,12 +1,11 @@
 using CSharp_IngeniousAnalyzer.Style_Complexity;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_Complexity;
 
-using Verify = CSharpAnalyzerVerifier<MethodComplexity, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<MethodComplexity, MethodComplexityFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<MethodComplexity, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<MethodComplexity, MethodComplexityFix, DefaultVerifier>;
 
 /// <summary>
 /// CPX001（MethodComplexity）の検知・Fix動作を検証するテスト

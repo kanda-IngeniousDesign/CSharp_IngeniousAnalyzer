@@ -1,12 +1,11 @@
 using CSharp_IngeniousAnalyzer.Style_Null;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_Null;
 
-using Verify = CSharpAnalyzerVerifier<IsNull, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<IsNull, IsNullFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<IsNull, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<IsNull, IsNullFix, DefaultVerifier>;
 
 /// <summary>
 /// NULL001（IsNull）の検知・Fix動作を検証するテスト

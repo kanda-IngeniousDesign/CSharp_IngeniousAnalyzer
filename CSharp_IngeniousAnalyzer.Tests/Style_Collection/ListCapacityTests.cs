@@ -1,12 +1,11 @@
 using CSharp_IngeniousAnalyzer.Style_Collection;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 
 namespace CSharp_IngeniousAnalyzer.Tests.Style_Collection;
 
-using Verify = CSharpAnalyzerVerifier<ListCapacity, XUnitVerifier>;
-using CodeFixVerify = CSharpCodeFixVerifier<ListCapacity, ListCapacityFix, XUnitVerifier>;
+using Verify = CSharpAnalyzerVerifier<ListCapacity, DefaultVerifier>;
+using CodeFixVerify = CSharpCodeFixVerifier<ListCapacity, ListCapacityFix, DefaultVerifier>;
 
 /// <summary>
 /// COLL001（ListCapacity）の検知・Fix動作を検証するテスト
